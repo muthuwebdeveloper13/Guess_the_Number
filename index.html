@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the number</title>
+    <style>
+        * {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: aliceblue;
+            position: relative;
+        }
+
+        .outerBox {
+            width: 25%;
+            background-color: tan;
+            padding: 5%;
+            justify-items: center;
+            position: absolute;
+            left: 30%;
+            border-radius: 30px 10px 30px 10px;
+        }
+
+        #inputNumber {
+            padding: 20px;
+            border-radius: 20px;
+            width: 90%;
+        }
+
+        button {
+            height: 50px;
+            width: 100%;
+            margin-top: 10%;
+            background: #726657;
+            color: #fff;
+            font-size: larger;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="outerBox">
+        <h1>Guess the number:</h1>
+        <input id="inputNumber" type="text" placeholder="Enter the Number 1 to 10">
+        <button type="button" onclick="validate()">Check the Number</button>
+        <h1 id="demo"></h1>
+    </div>
+
+    <script>
+        function validate() {
+            let randomNum = Math.floor(Math.random() * 10) + 1;     // create number 1 to 10 only
+            let inputNumber = document.getElementById("inputNumber").value;
+            if (inputNumber == Number(inputNumber) && inputNumber == randomNum) {
+                document.getElementById("demo").innerHTML = "You guess the correct Number : " + randomNum;
+            }
+            else if (inputNumber == Number(inputNumber) && inputNumber !== randomNum) {
+                document.getElementById("demo").innerHTML = "The random Number is : " + randomNum;
+            } else {
+                document.getElementById("demo").innerHTML = "Enter the proper number.";
+            }
+        }
+    </script>
+</body>
+
+</html>
